@@ -6,7 +6,6 @@ import { useCategory } from "@/providers/category-provider"
 import { useManageCategoryFilter } from "../providers/manage-category-filter"
 import { useMemo, useState } from "react"
 import { Category } from "@/types/category"
-import { UpdateCategorySheet } from "./update-category-sheet"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -15,6 +14,7 @@ import {
 } from "@/components/ui/context-menu"
 import { Edit, Trash } from "lucide-react"
 import { DeleteCategoryDialog } from "./delete-category-dialog"
+import { SaveCategorySheet } from "@/components/category/create-category-sheet"
 
 export function CategoryList() {
   const { categories } = useCategory()
@@ -66,8 +66,11 @@ export function CategoryList() {
         ))}
       </div>
       {updateCategoryEvent && (
-        <UpdateCategorySheet
-          category={updateCategoryEvent}
+        <SaveCategorySheet
+          title="Update Category"
+          hideTrigger
+          initialOpen={true}
+          initialCategory={updateCategoryEvent}
           onClose={() => setUpdateCategoryEvent(null)}
         />
       )}

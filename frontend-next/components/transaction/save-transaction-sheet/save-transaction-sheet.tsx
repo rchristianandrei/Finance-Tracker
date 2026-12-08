@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
 import { Transaction } from "@/types/transaction"
-import { CreateCategorySheet } from "@/components/category/create-category-sheet"
+import { SaveCategorySheet } from "@/components/category/create-category-sheet"
 import { ResponsiveSheetContent } from "@/components/ResponsiveSheetContent"
 import { ExpenseTransactionForm } from "./expense-transaction-form"
 import {
@@ -206,7 +206,10 @@ export function SaveTransaction({
       </Sheet>
 
       {isCreateCategorySheetOpen && (
-        <CreateCategorySheet
+        <SaveCategorySheet
+          title="Create Category"
+          hideTrigger
+          initialOpen
           onClose={() => {
             closeCategorySheet()
           }}

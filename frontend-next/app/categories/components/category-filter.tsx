@@ -1,17 +1,13 @@
 "use client"
 
-import { CreateCategorySheet } from "@/components/category/create-category-sheet"
-import { Button } from "@/components/ui/button"
+import { SaveCategorySheet } from "@/components/category/create-category-sheet"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Plus } from "lucide-react"
-import { useState } from "react"
+
 import { useManageCategoryFilter } from "../providers/manage-category-filter"
 
 export function CategoryFilter() {
   const { search, setSearch } = useManageCategoryFilter()
-  const [isCreateCategoryDialogOpen, setIsCreateCategoryDialogOpen] =
-    useState(false)
   return (
     <Card>
       <CardContent className="flex items-center justify-between gap-3">
@@ -23,19 +19,7 @@ export function CategoryFilter() {
             setSearch(e.target.value)
           }}
         />
-        <Button
-          variant="outline"
-          type="button"
-          onClick={() => setIsCreateCategoryDialogOpen(true)}
-        >
-          <Plus />
-          <p className="hidden md:block">Add Category</p>
-        </Button>
-        {isCreateCategoryDialogOpen && (
-          <CreateCategorySheet
-            onClose={() => setIsCreateCategoryDialogOpen(false)}
-          />
-        )}
+        <SaveCategorySheet title="Create Category" />
       </CardContent>
     </Card>
   )
