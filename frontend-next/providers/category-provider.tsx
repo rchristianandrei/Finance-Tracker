@@ -6,7 +6,7 @@ import {
   useState,
 } from "react"
 import { Category } from "@/types/category"
-import { categoryApi } from "@/api/category"
+import { categoryApi, CategoryUpdateRequest } from "@/api/category"
 import axios from "axios"
 import { useAuth } from "./auth-provider"
 import { TransactionTypeRaw } from "@/types/transaction-type"
@@ -16,6 +16,7 @@ interface CategoryContextType {
   loading: boolean
   loadCategories: () => Promise<void>
   createCategory: (type: TransactionTypeRaw, name: string) => Promise<void>
+  updateCategory: (category: CategoryUpdateRequest) => Promise<void>
 }
 
 const CategoryContext = createContext<CategoryContextType | undefined>(
@@ -55,9 +56,23 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
     []
   )
 
+  const updateCategory = useCallback(
+    async (category: CategoryUpdateRequest) => {
+      await categoryApi.update(category)
+      await loadCategories()
+    },
+    []
+  )
+
   return (
     <CategoryContext.Provider
-      value={{ categories, loading, loadCategories, createCategory }}
+      value={{
+        categories,
+        loading,
+        loadCategories,
+        createCategory,
+        updateCategory,
+      }}
     >
       {children}
     </CategoryContext.Provider>
