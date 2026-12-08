@@ -76,11 +76,11 @@ export function CategoryForm({
                   className="flex gap-6"
                 >
                   <div className="flex items-center gap-2">
-                    <RadioGroupItem value="2" id="income" />
+                    <RadioGroupItem value="income" id="income" />
                     <label htmlFor="income">Income</label>
                   </div>
                   <div className="flex items-center gap-2">
-                    <RadioGroupItem value="1" id="expense" />
+                    <RadioGroupItem value="expense" id="expense" />
                     <label htmlFor="expense">Expense</label>
                   </div>
                 </RadioGroup>
