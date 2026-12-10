@@ -98,7 +98,7 @@ export function SaveTransaction({
         onOpenChange={(value) => {
           if (value) {
             openTransactionSheet()
-            form.setValue("date", new Date())
+            if (!form.formState.isDirty) form.setValue("date", new Date())
             return
           }
           closeTransactionSheet()
