@@ -12,8 +12,6 @@ export const metadata = {
   title: "Manage Users",
 }
 
-export const dynamic = "force-dynamic"
-
 export default () => {
   return (
     <PrivateRoute>
