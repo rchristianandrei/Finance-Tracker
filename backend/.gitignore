@@ -1,4 +1,5 @@
 *.csproj.lscache
+*.lscache
 
 # Build artifacts
 bin/
