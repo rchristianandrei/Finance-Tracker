@@ -1,19 +1,33 @@
-import { Button } from "@/components/ui/button"
+import { PrivateRoute } from "@/components/guards/PrivateRoute"
+import { RootLayout } from "@/components/layouts/root-layout/root-layout"
+import { DashboardProvider } from "./components/transactions/providers/dashboard-provider"
+import { TransactionFilter } from "./components/transactions/components/transaction-filter"
+import { AccountsSection } from "./components/accounts/accounts-section"
+import { TransctionSummary } from "./components/transactions/components/transaction-summary"
+import { ExpenseByCategory } from "./components/transactions/components/expense-by-category"
+import { IncomeByCategory } from "./components/transactions/components/income-by-category"
+
+export const metadata = {
+  title: "Dashboard",
+}
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <PrivateRoute>
+      <RootLayout>
+        <DashboardProvider>
+          <div className="flex flex-col gap-4">
+            <AccountsSection />
+            <TransactionFilter />
+            <TransctionSummary />
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <IncomeByCategory />
+              <ExpenseByCategory />
+            </div>
+          </div>
+        </DashboardProvider>
+      </RootLayout>
+    </PrivateRoute>
   )
 }

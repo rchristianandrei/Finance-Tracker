@@ -11,7 +11,7 @@ export function PublicRoute({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loading && user) {
-      router.replace("/dashboard")
+      router.replace("/")
     }
   }, [user, loading, router])
 
