@@ -9,7 +9,7 @@ import {
 } from "react"
 import { toast } from "sonner"
 import { User } from "@/types/user"
-import { userApi } from "@/api/users"
+import { userApi } from "@/services/users"
 import axios from "axios"
 import { useUserFilter } from "./user-filter-provider"
 

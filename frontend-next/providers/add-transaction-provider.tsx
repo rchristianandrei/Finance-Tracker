@@ -10,7 +10,7 @@ import {
   UpdateExpenseTransactionRequest,
   UpdateIncomeTransactionRequest,
   UpdateTransferTransactionRequest,
-} from "@/api/transactions"
+} from "@/services/transactions"
 
 interface AddTransactionContextType {
   transactionAdded: {}
