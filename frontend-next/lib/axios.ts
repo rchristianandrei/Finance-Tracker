@@ -2,7 +2,7 @@ import axios from "axios"
 import axiosRetry from "axios-retry"
 
 const api = axios.create({
-  baseURL: "/backend",
+  baseURL: "/api",
   withCredentials: true,
   timeout: 20000,
 })

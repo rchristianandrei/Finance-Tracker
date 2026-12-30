@@ -11,7 +11,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loading && user && !user.isAdmin) {
-      router.replace("/dashboard")
+      router.replace("/")
     }
   }, [user, loading, router])
 

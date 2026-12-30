@@ -46,7 +46,7 @@ public class TransactionRepo(ApplicationDbContext _context) : ITransactionRepo
 
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
-            queryable = queryable.Where(t => EF.Functions.ILike(t.Description, $"%{query.Search}%"));
+            queryable = queryable.Where(t => EF.Functions.ILike(t.Description ?? "", $"%{query.Search}%"));
         }
 
         if (query.TransactionType != null)
