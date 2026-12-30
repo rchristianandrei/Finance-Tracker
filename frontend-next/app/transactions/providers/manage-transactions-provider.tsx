@@ -1,6 +1,6 @@
 "use client"
 
-import { transactionApi } from "@/api/transactions"
+import { transactionApi } from "@/services/transactions"
 import { Transaction } from "@/types/transaction"
 import {
   createContext,

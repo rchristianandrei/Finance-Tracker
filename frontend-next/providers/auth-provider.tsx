@@ -1,4 +1,4 @@
-import { authApi } from "@/api/auth"
+import { authApi } from "@/services/auth"
 import { LoginApiResponse } from "@/types/login-api-response"
 import { User } from "@/types/user"
 import axios from "axios"

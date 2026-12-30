@@ -1,6 +1,6 @@
 "use client"
 
-import { reportsApi } from "@/api/reports"
+import { reportsApi } from "@/services/reports"
 import { useAddTransaction } from "@/providers/add-transaction-provider"
 import { useAuth } from "@/providers/auth-provider"
 import { DashboardType } from "@/types/dashboard"

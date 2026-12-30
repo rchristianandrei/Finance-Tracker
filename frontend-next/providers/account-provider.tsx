@@ -12,7 +12,7 @@ import {
   accountApi,
   CreateAccountRequest,
   UpdateAccountRequest,
-} from "@/api/account"
+} from "@/services/account"
 
 interface AccountContextType {
   accounts: Account[]

@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext } from "react"
-import { categoryApi, CategoryUpdateRequest } from "@/api/category"
+import { categoryApi, CategoryUpdateRequest } from "@/services/category"
 import { useCategory } from "@/providers/category-provider"
 
 interface ManageCategoriesContextType {

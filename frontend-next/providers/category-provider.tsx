@@ -6,7 +6,7 @@ import {
   useState,
 } from "react"
 import { Category } from "@/types/category"
-import { categoryApi, CategoryUpdateRequest } from "@/api/category"
+import { categoryApi, CategoryUpdateRequest } from "@/services/category"
 import axios from "axios"
 import { useAuth } from "./auth-provider"
 import { TransactionTypeRaw } from "@/types/transaction-type"
