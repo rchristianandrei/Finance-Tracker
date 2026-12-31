@@ -12,7 +12,7 @@ export const metadata = {
   title: "Manage Users",
 }
 
-export default () => {
+export default function ManageUsersPage() {
   return (
     <PrivateRoute>
       <AdminRoute>

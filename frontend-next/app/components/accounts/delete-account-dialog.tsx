@@ -39,7 +39,7 @@ export function DeleteAccountDialog({
     try {
       await deleteAccount(account.id)
       onClose()
-    } catch (error) {
+    } catch {
       setErrorMessage("Unable to delete the account")
     } finally {
       setIsLoading(false)

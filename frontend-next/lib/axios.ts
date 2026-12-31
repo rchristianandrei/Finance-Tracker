@@ -1,5 +1,4 @@
 import axios from "axios"
-import axiosRetry from "axios-retry"
 
 const api = axios.create({
   baseURL: "/api",
@@ -7,15 +6,7 @@ const api = axios.create({
   timeout: 20000,
 })
 
-// axiosRetry(api, {
-//   retries: 3,
-//   retryDelay: (count) => count * 1250,
-//   retryCondition: (error) => {
-//     return (
-//       axiosRetry.isNetworkError(error) || axiosRetry.isRetryableError(error)
-//     )
-//   },
-// })
+let refreshPromise: Promise<unknown> | null = null
 
 api.interceptors.response.use(
   (res) => res,
@@ -23,19 +14,33 @@ api.interceptors.response.use(
     const original = error.config
 
     if (
-      (error.code === "ERR_CANCELED" || error.response?.status === 401) &&
-      !original?.url?.includes("/auth/refresh")
+      error.response?.status !== 401 ||
+      !original ||
+      original._retry ||
+      original.url?.includes("/auth/")
     ) {
-      try {
-        await api.post("/auth/refresh")
-        return api(original)
-      } catch {
-        return Promise.reject(error)
-      }
+      return Promise.reject(error)
     }
 
-    return Promise.reject(error)
+    original._retry = true
+
+    try {
+      refreshPromise ??= api.post("/auth/refresh").finally(() => {
+        refreshPromise = null
+      })
+      await refreshPromise
+    } catch {
+      return Promise.reject(error)
+    }
+
+    return api(original)
   }
 )
 
 export default api
+
+declare module "axios" {
+  interface InternalAxiosRequestConfig {
+    _retry?: boolean
+  }
+}

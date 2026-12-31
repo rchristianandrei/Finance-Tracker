@@ -4,13 +4,9 @@ import {
   createContext,
   Dispatch,
   SetStateAction,
-  useCallback,
   useContext,
   useState,
 } from "react"
-import { Category } from "@/types/category"
-import { categoryApi } from "@/services/category"
-import { useCategory } from "@/providers/category-provider"
 
 interface ManageCategoryFilterContextType {
   search: string

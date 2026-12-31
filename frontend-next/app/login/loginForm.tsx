@@ -39,7 +39,7 @@ export default function LoginForm() {
       }
 
       toast.success("Logged in successfully!")
-    } catch (error) {
+    } catch {
       setErrorMessage("An unexpected error occurred. Please try again.")
     } finally {
       setIsLoggingIn(false)
