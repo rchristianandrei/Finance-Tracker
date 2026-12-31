@@ -7,6 +7,12 @@ const api = axios.create({
 })
 
 let refreshPromise: Promise<unknown> | null = null
+const NO_REFRESH = [
+  "/auth/login",
+  "/auth/register",
+  "/auth/refresh",
+  "/auth/logout",
+]
 
 api.interceptors.response.use(
   (res) => res,
@@ -17,7 +23,7 @@ api.interceptors.response.use(
       error.response?.status !== 401 ||
       !original ||
       original._retry ||
-      original.url?.includes("/auth/")
+      NO_REFRESH.includes(original.url ?? "")
     ) {
       return Promise.reject(error)
     }
