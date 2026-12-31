@@ -1,7 +1,6 @@
 "use client"
 
 import { toast } from "sonner"
-import { Dialog } from "@/components/ui/dialog"
 import { useState } from "react"
 import { Account } from "@/types/account"
 import { AccountForm } from "@/components/account/account-form"
@@ -32,7 +31,7 @@ export function UpdateAccountDialog({
 
       toast.success("Account updated successfully")
       onClose()
-    } catch (err) {
+    } catch {
       setErrorMessage("Failed to update account")
     }
   }

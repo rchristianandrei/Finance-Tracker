@@ -8,7 +8,7 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 import { cn } from "@/lib/utils"
-import { Edit, Trash, Users } from "lucide-react"
+import { Edit, Trash } from "lucide-react"
 import { useManageUsers } from "../providers/manage-users-provider"
 
 export function UsersList() {

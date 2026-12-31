@@ -1,12 +1,6 @@
 "use client"
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { User } from "@/types/user"
 import { userApi } from "@/services/users"
@@ -32,31 +26,24 @@ export function ManageUsersProvider({
   const [users, setUsers] = useState<User[]>([])
   const [totalUsers, setTotalUsers] = useState(0)
 
-  const getUsers = useCallback(
-    async (signal?: AbortSignal) => {
-      try {
-        const response = await userApi.readUsers(
-          { search: search, page: currentPage },
-          signal
-        )
-        setUsers(response.data)
-        setTotalUsers(response.totalCount)
-      } catch (error) {
-        if (axios.isCancel(error)) return
-        toast.error("Unable to load users")
-      }
-    },
-    [search, currentPage]
-  )
-
   useEffect(() => {
     const abortController = new AbortController()
-    getUsers(abortController.signal)
+
+    userApi
+      .readUsers({ search, page: currentPage }, abortController.signal)
+      .then((response) => {
+        setUsers(response.data)
+        setTotalUsers(response.totalCount)
+      })
+      .catch((error) => {
+        if (axios.isCancel(error)) return
+        toast.error("Unable to load users")
+      })
 
     return () => {
       abortController.abort()
     }
-  }, [getUsers])
+  }, [search, currentPage])
 
   return (
     <ManageUsersContext.Provider value={{ users, totalUsers }}>

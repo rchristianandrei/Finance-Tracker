@@ -1,12 +1,6 @@
 "use client"
 
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TransactionFilter } from "./transaction-filter"
 import { Edit, Trash } from "lucide-react"
 import { Pagination } from "./pagination"
@@ -24,7 +18,6 @@ import { TransactionBadge } from "@/components/transaction/transcation-badge"
 import { formatMoney } from "@/lib/format-money"
 import { isSameISODate } from "@/lib/compare-date"
 import { SaveTransactionSheet } from "@/components/transaction/save-transaction-sheet/save-transaction-sheet"
-import { capitalize } from "@/lib/capitalize"
 
 export function Transactions() {
   const { transactions } = useManageTransactions()

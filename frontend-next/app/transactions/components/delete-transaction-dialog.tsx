@@ -36,7 +36,7 @@ export function DeleteTransactionDialog({
     try {
       await deleteTransaction(transaction.id)
       onClose()
-    } catch (error) {
+    } catch {
       setErrorMessage("Unable to delete the transaction")
     } finally {
       setIsLoading(false)

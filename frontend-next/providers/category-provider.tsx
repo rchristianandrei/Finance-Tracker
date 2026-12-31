@@ -28,15 +28,6 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
   const [categories, setCategories] = useState<Category[]>([])
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    if (isLoggingIn) return
-    if (!user) {
-      setLoading(false)
-      return
-    }
-    loadCategories()
-  }, [isLoggingIn, user])
-
   const loadCategories = useCallback(async () => {
     try {
       const data = await categoryApi.getCategories()
@@ -47,6 +38,15 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
       setLoading(false)
     }
   }, [])
+
+  useEffect(() => {
+    if (isLoggingIn) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
+    loadCategories()
+  }, [isLoggingIn, user])
 
   const createCategory = useCallback(
     async (type: TransactionTypeRaw, name: string) => {

@@ -52,7 +52,7 @@ export function ManageTransactionsProvider({
     async (controller?: AbortController) => {
       setLoading(true)
 
-      let filter = {
+      const filter = {
         search: search ?? undefined,
         type: type
           ? type === "expense"

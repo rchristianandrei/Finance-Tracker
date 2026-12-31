@@ -25,13 +25,16 @@ export function ManageCategoriesProvider({
       await categoryApi.update(category)
       loadCategories()
     },
-    []
+    [loadCategories]
   )
 
-  const deleteCategory = useCallback(async (categoryId: number) => {
-    await categoryApi.delete(categoryId)
-    loadCategories()
-  }, [])
+  const deleteCategory = useCallback(
+    async (categoryId: number) => {
+      await categoryApi.delete(categoryId)
+      loadCategories()
+    },
+    [loadCategories]
+  )
 
   return (
     <ManageCategoriesContext.Provider

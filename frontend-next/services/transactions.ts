@@ -87,7 +87,7 @@ export const transactionApi = {
     },
     signal?: AbortSignal
   ) => {
-    let params = new URLSearchParams()
+    const params = new URLSearchParams()
 
     if (filter?.search) {
       params.set("Search", filter.search)

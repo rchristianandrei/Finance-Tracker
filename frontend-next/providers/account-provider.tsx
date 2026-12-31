@@ -30,15 +30,6 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [accounts, setAccounts] = useState<Account[]>([])
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    if (isLoggingIn) return
-    if (!user) {
-      setLoading(false)
-      return
-    }
-    loadAccounts()
-  }, [isLoggingIn, user])
-
   const loadAccounts = useCallback(async () => {
     try {
       const response = await accountApi.getAccounts()
@@ -51,6 +42,15 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       setLoading(false)
     }
   }, [])
+
+  useEffect(() => {
+    if (isLoggingIn) return
+    if (!user) {
+      setLoading(false)
+      return
+    }
+    loadAccounts()
+  }, [isLoggingIn, user])
 
   const createAccount = useCallback(async (data: CreateAccountRequest) => {
     await accountApi.create(data)
