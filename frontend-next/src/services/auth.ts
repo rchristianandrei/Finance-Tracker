@@ -3,13 +3,16 @@ import { LoginApiResponse } from "@/src/types/login-api-response"
 import { User } from "@/src/types/user"
 
 export const authApi = {
-  googleLogin: (body: { idToken?: string }) => {
-    return api.post<LoginApiResponse>("/auth/google", body)
+  googleLogin: async (body: { idToken?: string }) => {
+    const { data } = await api.post<LoginApiResponse>("/auth/google", body)
+    return data
   },
-  getMe: () => {
-    return api.get<User>("/auth/me")
+  getMe: async () => {
+    const { data } = await api.get<User>("/auth/me")
+    return data
   },
-  logout: () => {
-    return api.post("/auth/logout")
+  logout: async () => {
+    const { data} = await api.post("/auth/logout")
+    return data
   },
 }

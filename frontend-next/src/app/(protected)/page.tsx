@@ -1,5 +1,5 @@
 import { PrivateRoute } from "@/src/components/guards/PrivateRoute"
-import { RootLayout } from "@/src/components/layouts/root-layout/root-layout"
+import { UserLayout } from "@/src/components/layouts/user-layout/user-layout"
 import { DashboardProvider } from "./components/transactions/providers/dashboard-provider"
 import { TransactionFilter } from "./components/transactions/components/transaction-filter"
 import { AccountsSection } from "./components/accounts/accounts-section"
@@ -14,7 +14,7 @@ export const metadata = {
 export default function Page() {
   return (
     <PrivateRoute>
-      <RootLayout>
+      <UserLayout>
         <DashboardProvider>
           <div className="flex flex-col gap-4">
             <AccountsSection />
@@ -27,7 +27,7 @@ export default function Page() {
             </div>
           </div>
         </DashboardProvider>
-      </RootLayout>
+      </UserLayout>
     </PrivateRoute>
   )
 }

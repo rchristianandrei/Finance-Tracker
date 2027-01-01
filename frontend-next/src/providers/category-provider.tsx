@@ -8,7 +8,6 @@ import {
 import { Category } from "@/src/types/category"
 import { categoryApi, CategoryUpdateRequest } from "@/src/services/category"
 import axios from "axios"
-import { useAuth } from "./auth-provider"
 import { TransactionTypeRaw } from "@/src/types/transaction-type"
 
 interface CategoryContextType {
@@ -17,6 +16,7 @@ interface CategoryContextType {
   loadCategories: () => Promise<void>
   createCategory: (type: TransactionTypeRaw, name: string) => Promise<void>
   updateCategory: (category: CategoryUpdateRequest) => Promise<void>
+  deleteCategory: (categoryId: number) => Promise<void>
 }
 
 const CategoryContext = createContext<CategoryContextType | undefined>(
@@ -24,7 +24,6 @@ const CategoryContext = createContext<CategoryContextType | undefined>(
 )
 
 export function CategoryProvider({ children }: { children: React.ReactNode }) {
-  const { loading: isLoggingIn, user } = useAuth()
   const [categories, setCategories] = useState<Category[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -40,20 +39,15 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (isLoggingIn) return
-    if (!user) {
-      setLoading(false)
-      return
-    }
     loadCategories()
-  }, [isLoggingIn, user])
+  }, [loadCategories])
 
   const createCategory = useCallback(
     async (type: TransactionTypeRaw, name: string) => {
       await categoryApi.create(type, name)
       await loadCategories()
     },
-    []
+    [loadCategories]
   )
 
   const updateCategory = useCallback(
@@ -61,7 +55,15 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
       await categoryApi.update(category)
       await loadCategories()
     },
-    []
+    [loadCategories]
+  )
+
+  const deleteCategory = useCallback(
+    async (categoryId: number) => {
+      await categoryApi.delete(categoryId)
+      loadCategories()
+    },
+    [loadCategories]
   )
 
   return (
@@ -72,6 +74,7 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
         loadCategories,
         createCategory,
         updateCategory,
+        deleteCategory,
       }}
     >
       {children}

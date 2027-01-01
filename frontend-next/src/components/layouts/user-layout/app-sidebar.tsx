@@ -1,8 +1,8 @@
 import * as React from "react"
 
-import { NavMain } from "@/src/components/layouts/root-layout/nav-main"
-import { NavAdmin } from "@/src/components/layouts/root-layout/nav-admin"
-import { NavUser } from "@/src/components/layouts/root-layout/nav-user"
+import { NavMain } from "@/src/components/layouts/user-layout/nav-main"
+import { NavAdmin } from "@/src/components/layouts/user-layout/nav-admin"
+import { NavUser } from "@/src/components/layouts/user-layout/nav-user"
 import {
   Sidebar,
   SidebarContent,

@@ -6,7 +6,6 @@ import {
   useState,
 } from "react"
 import axios from "axios"
-import { useAuth } from "./auth-provider"
 import { Account } from "@/src/types/account"
 import {
   accountApi,
@@ -26,7 +25,6 @@ interface AccountContextType {
 const AccountContext = createContext<AccountContextType | undefined>(undefined)
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
-  const { loading: isLoggingIn, user } = useAuth()
   const [accounts, setAccounts] = useState<Account[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -44,28 +42,32 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (isLoggingIn) return
-    if (!user) {
-      setLoading(false)
-      return
-    }
     loadAccounts()
-  }, [isLoggingIn, user])
+  }, [loadAccounts])
 
-  const createAccount = useCallback(async (data: CreateAccountRequest) => {
-    await accountApi.create(data)
-    await loadAccounts()
-  }, [])
+  const createAccount = useCallback(
+    async (data: CreateAccountRequest) => {
+      await accountApi.create(data)
+      await loadAccounts()
+    },
+    [loadAccounts]
+  )
 
-  const updateAccount = useCallback(async (data: UpdateAccountRequest) => {
-    await accountApi.update(data)
-    await loadAccounts()
-  }, [])
+  const updateAccount = useCallback(
+    async (data: UpdateAccountRequest) => {
+      await accountApi.update(data)
+      await loadAccounts()
+    },
+    [loadAccounts]
+  )
 
-  const deleteAccount = useCallback(async (accountId: number) => {
-    await accountApi.delete(accountId)
-    await loadAccounts()
-  }, [])
+  const deleteAccount = useCallback(
+    async (accountId: number) => {
+      await accountApi.delete(accountId)
+      await loadAccounts()
+    },
+    [loadAccounts]
+  )
 
   return (
     <AccountContext.Provider
