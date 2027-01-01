@@ -19,9 +19,9 @@ import {
 } from "@/src/components/ui/tooltip"
 import axios from "axios"
 import { FieldError } from "@/src/components/ui/field"
-import { useManageCategories } from "../providers/manage-category-provider"
 import { Category } from "@/src/types/category"
 import { TransactionBadge } from "@/src/components/transaction/transcation-badge"
+import { useCategory } from "@/src/providers/category-provider"
 
 export function DeleteCategoryDialog({
   category,
@@ -30,7 +30,7 @@ export function DeleteCategoryDialog({
   category: Category
   onClose: () => void
 }) {
-  const { deleteCategory } = useManageCategories()
+  const { deleteCategory } = useCategory()
 
   const [isLoading, setIsLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")

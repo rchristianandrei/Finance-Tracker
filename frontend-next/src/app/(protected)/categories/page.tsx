@@ -1,6 +1,5 @@
 import { PrivateRoute } from "@/src/components/guards/PrivateRoute"
-import { RootLayout } from "@/src/components/layouts/root-layout/root-layout"
-import { ManageCategoriesProvider } from "./providers/manage-category-provider"
+import { UserLayout } from "@/src/components/layouts/user-layout/user-layout"
 import { CategoryList } from "./components/category-list"
 import { CategoryFilter } from "./components/category-filter"
 import { ManageCategoryFilterProvider } from "./providers/manage-category-filter"
@@ -12,16 +11,14 @@ export const metadata = {
 export default function Page() {
   return (
     <PrivateRoute>
-      <RootLayout>
+      <UserLayout>
         <ManageCategoryFilterProvider>
-          <ManageCategoriesProvider>
-            <div className="flex flex-col gap-4">
-              <CategoryFilter />
-              <CategoryList />
-            </div>
-          </ManageCategoriesProvider>
+          <div className="flex flex-col gap-4">
+            <CategoryFilter />
+            <CategoryList />
+          </div>
         </ManageCategoryFilterProvider>
-      </RootLayout>
+      </UserLayout>
     </PrivateRoute>
   )
 }

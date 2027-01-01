@@ -2,16 +2,16 @@ import { authApi } from "@/src/services/auth"
 import { LoginApiResponse } from "@/src/types/login-api-response"
 import { User } from "@/src/types/user"
 import axios from "axios"
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useState } from "react"
 
-interface UserContextType {
+interface AuthContextType {
   user: User | null
   loading: boolean
   googleLogin: (idToken: string) => Promise<LoginApiResponse>
   logout: () => Promise<void>
 }
 
-const UserContext = createContext<UserContextType | undefined>(undefined)
+const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
@@ -20,44 +20,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     ;(async () => {
       try {
-        const response = await authApi.getMe()
-        const data = response.data
-
+        const data = await authApi.getMe()
         setUser(data)
       } catch (err) {
-        if (axios.isAxiosError(err)) return
+         const isUnauthorized = axios.isAxiosError(err) && err.response?.status === 401
+         if (!isUnauthorized) console.error("Failed to load user", err)
       } finally {
         setLoading(false)
       }
     })()
   }, [])
 
-  const googleLogin = async (idToken: string) => {
-    const response = await authApi.googleLogin({ idToken })
-
-    const data = response.data
-
-    if (data.status === 2) {
-      setUser(data.user)
-    }
-
+  const googleLogin = useCallback(async (idToken: string) => {
+    const data = await authApi.googleLogin({ idToken })
+    if (data.status === 2) setUser(data.user)
     return data
-  }
+  }, [])
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     await authApi.logout()
     setUser(null)
-  }
+  }, [])
 
   return (
-    <UserContext.Provider value={{ user, loading, googleLogin, logout }}>
+    <AuthContext.Provider value={{ user, loading, googleLogin, logout }}>
       {children}
-    </UserContext.Provider>
+    </AuthContext.Provider>
   )
 }
 
 export function useAuth() {
-  const context = useContext(UserContext)
+  const context = useContext(AuthContext)
 
   if (!context) {
     throw new Error("useAuth must be used within an AuthProvider")

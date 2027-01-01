@@ -1,7 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/src/components/theme-provider"
 import { cn } from "@/src/lib/utils"
 import Providers from "./providers"
 
@@ -36,9 +35,7 @@ export default function RootLayout({
       )}
     >
       <body className="h-screen">
-        <ThemeProvider>
           <Providers>{children}</Providers>
-        </ThemeProvider>
       </body>
     </html>
   )
