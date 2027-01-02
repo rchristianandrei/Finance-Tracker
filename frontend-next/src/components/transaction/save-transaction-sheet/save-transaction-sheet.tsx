@@ -79,6 +79,7 @@ export function SaveTransaction({
   const [errorMessage, setErrorMessage] = useState("")
 
   async function onSuccess(values: TransactionFormValues) {
+    if (isSubmitting) return
     setErrorMessage("")
     try {
       await submitTransaction(values)
@@ -197,7 +198,7 @@ export function SaveTransaction({
               )}
             </div>
             <SheetFooter>
-              <Button type="submit" className="w-full">
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
                 {isSubmitting ? <Spinner className="ml-2" /> : "Save"}
               </Button>
             </SheetFooter>

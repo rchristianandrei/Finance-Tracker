@@ -2,7 +2,10 @@
 
 import axios from "axios"
 import { toast } from "sonner"
-import { CategoryFormValues, categorySchema } from "@/src/lib/validations/category"
+import {
+  CategoryFormValues,
+  categorySchema,
+} from "@/src/lib/validations/category"
 import { useState } from "react"
 import { useCategory } from "@/src/providers/category-provider"
 import {
@@ -170,7 +173,7 @@ export function SaveCategorySheet({
             )}
           </fieldset>
           <SheetFooter>
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? <Spinner className="ml-2" /> : "Save"}
             </Button>
           </SheetFooter>
