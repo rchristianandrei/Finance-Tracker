@@ -1,16 +1,17 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/src/providers/auth-provider"
-import { UserLoading } from "../user-loading"
+import { UserLoading } from "@/src/components/user-loading"
 
-export function PublicRoute({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
   const router = useRouter()
 
   useEffect(() => {
-    if (!loading && user) {
+    if (loading) return
+    if (!user?.isAdmin) {
       router.replace("/")
     }
   }, [user, loading, router])
@@ -19,9 +20,5 @@ export function PublicRoute({ children }: { children: React.ReactNode }) {
     return <UserLoading />
   }
 
-  if (user) {
-    return null
-  }
-
-  return children
+  return <>{children}</>
 }

@@ -1,10 +1,12 @@
 "use client"
 
 import { UserLoading } from "@/src/components/user-loading"
-import { useAuth } from "@/src/providers/auth-provider" // adjust to your path
+import { useAuth } from "@/src/providers/auth-provider"
 import { useRouter } from "next/navigation"
 import { useEffect, type ReactNode } from "react"
-import ProtectedProviders from "./providers"
+import { UserLayout } from "@/src/components/layouts/user-layout/user-layout"
+import { AccountProvider } from "@/src/providers/account-provider"
+import { CategoryProvider } from "@/src/providers/category-provider"
 
 export default function ProtectedLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -20,5 +22,11 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
     return <UserLoading />
   }
 
-  return <ProtectedProviders>{children}</ProtectedProviders>
+  return (
+    <AccountProvider>
+      <CategoryProvider>
+        <UserLayout>{children}</UserLayout>
+      </CategoryProvider>
+    </AccountProvider>
+  )
 }
